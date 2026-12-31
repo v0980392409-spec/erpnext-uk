@@ -1,11 +1,15 @@
 # Ukrainian translation for Frappe and ERPNext
 
 **Український інтерфейс для ERPNext 16.** Ставиться окремим застосунком, ядро не змінює,
-оновлення ERPNext його не зачіпає. Доповнює офіційний переклад: офіційний `uk.po` у
-Frappe та ERPNext покриває близько 15 % рядків, разом із цим застосунком — 99,5 %.
+оновлення ERPNext його не зачіпає. Доповнює офіційний переклад: у випусках кінця грудня 2026
+(frappe 16.69.1, erpnext 16.64.2) офіційний `uk.po` покриває 81,7 % рядків, разом із цим
+застосунком перекладено всі 23 118. У випусках жовтня 2026 офіційний файл мав близько 15 %.
 
-> **Частина каталогу — машинний переклад без вичитки людиною: 6 114 рядків із 18 574 (32,9 %).**
-> Прочитайте розділ «Quality» нижче, перш ніж ставити на робочу базу.
+> **Майже половина каталогу — машинний переклад без вичитки людиною: 10 302 рядки з 22 762 (45,3 %).**
+> З них 4 188 додано у версії 0.3.0. Прочитайте розділ «Quality» нижче, перш ніж ставити на робочу базу.
+>
+> **На найновіших випусках застосунок замінює 3 518 офіційних рядків своїм старішим текстом**,
+> часто гіршим. Подробиці — у розділі «What this is».
 
 ---
 
@@ -15,27 +19,31 @@ A gettext catalogue that gives Frappe and ERPNext a fuller Ukrainian interface.
 
 Since September 2026 Ukrainian is a target language of the official Frappe Crowdin project
 ([frappe/frappe#42525](https://github.com/frappe/frappe/issues/42525)), and the sync bot ships
-`uk.po` in both `frappe` and `erpnext` (it is in the version-16 releases from mid-October 2026,
-frappe v16.52.0 and erpnext v16.51.1). Crowdin exports **only approved strings**, so the official
-file currently covers about 15 % of the interface (2 879 of 18 600 strings); the rest shows in English.
+`uk.po` in both `frappe` and `erpnext`. Crowdin exports **only approved strings**; the rest shows
+in English. How much that is depends on your release:
+
+| Release | Strings | Official `uk.po` | With this app |
+|---|---:|---:|---:|
+| frappe 16.52.0 + erpnext 16.51.1 (October 2026) | 18 673 | 2 846 (15.2 %) | 18 667 (99.9 %) |
+| frappe 16.69.1 + erpnext 16.64.2 (30 December 2026) | 23 118 | 18 890 (81.7 %) | 23 118 (100 %) |
 
 This app fills the gap. It is a Frappe app whose only content is `locale/uk.po`. Frappe merges
 catalogues across all installed apps, and an app installed after `frappe` and `erpnext`
 overrides their strings. Nothing in core is patched, so upgrades do not touch it.
 
-**It agrees with the official translation.** Every string that both catalogues translate has the
-same text here as in the official `uk.po` (checked for this release: 102 differences in 2 846 shared
-strings — all of them re-approved in Crowdin on 15–17 October 2026, after the official file's last
-sync; it picks them up at its next one), so installing the app never replaces proofread official
-text with another variant.
-Version 0.1.0 predates the official file and did override about 2 140 of those strings with older
-wording — upgrade to 0.2.0.
+**Where it disagrees with the official translation.** The official text is the reference: this
+catalogue was aligned with it in October 2026 (102 differences in 2 846 shared strings). Since then
+the official file has grown more than six times, and the older strings here have not been re-aligned
+yet. Against the 30 December releases both catalogues translate 18 356 strings, and **3 518 of them
+differ**. An app installed later wins, so on those releases installing this app replaces 3 518
+official strings with its own older wording, which is often the worse one. Until they are
+re-aligned, weigh that against the 4 228 strings that would otherwise stay in English.
 
 Unofficial community project. Not affiliated with or endorsed by Frappe Technologies.
 
 ## Quality — read this before installing
 
-The catalogue is assembled from five sources, and they are not of equal quality:
+The catalogue is assembled from six sources, and they are not of equal quality:
 
 | Source | Strings | Human-written? |
 |---|---:|---|
@@ -43,25 +51,32 @@ The catalogue is assembled from five sources, and they are not of equal quality:
 | Community corpus from `version-14` CSVs | 3 718 | yes, 8 named translators |
 | Community Crowdin project, this author's own work | 1 921 | yes |
 | Corrections applied over the human sources | 630 | no (they fix human strings) |
-| **Machine translation, not proofread** | **6 114** | **no** |
-| **Total** | **18 574 of 18 673 (99.5 %)** | |
+| **Machine translation, not proofread (up to 0.2.5)** | **6 114** | **no** |
+| **Machine translation, not proofread (added in 0.3.0)** | **4 188** | **no** |
+| **Total** | **22 762** | |
 
 Each string is counted once, by the layer that supplied its final text.
 
-The machine layer covers strings nobody had translated — mostly validation messages, error text,
+The older machine layer covers strings nobody had translated — mostly validation messages, error text,
 field help and rarely-seen screens. It was produced string by string against the `#.` context
-comments in `main.pot`, checked for placeholder integrity, and the whole catalogue passes
-`msgfmt --check`. It has **not** been read by a human end to end.
+comments in `main.pot`.
+
+The 0.3.0 layer covers every string of frappe 16.69.1 and erpnext 16.64.2 that neither the official
+file nor this catalogue had: the Flow AI assistant, Studio, one-click mailbox setup, the new sidebars,
+the BOM browser, project costing and the valuation rate breakdown, and new error messages. It was
+translated by an AI model following the glossary below. Each of these entries carries the comment
+`# machine translation, not proofread` in `uk.po`, so you can find them with `grep`.
+
+Both layers were checked by script for placeholder and tag integrity, and the whole catalogue passes
+`msgfmt --check`. Neither has been read by a human end to end.
 
 What that means in practice: the parts of the UI you see every day are largely human-translated,
 and the most visible ones are proofread in the official project. The deeper you go into rare error
 messages, the more likely you are to meet a machine string.
 
-About 100 strings are not translated at all: the component gallery for app developers
-(`component_explorer`, 90 strings) and test fixtures, both left in English on purpose. The new
-strings of Frappe 16.35–16.52 — the everyday interface, ERPNext and the administrator tools — have
-been proofread in the official project. A few strings stay in Latin deliberately: HTTP verbs, field
-and queue identifiers, paper sizes, barcode types, font and product names.
+A few strings stay in Latin deliberately: HTTP verbs, field and queue identifiers, paper sizes,
+barcode types, font and product names. On older 16.x releases some strings that were later
+reworded or removed still show in English (about 330 on frappe 16.51.0 with erpnext 16.50.0).
 
 ## Install
 
@@ -83,8 +98,8 @@ override it in their own profile; a user whose language is empty follows System 
 translation dictionary into the page when it is generated, so a tab opened before installation
 keeps the old one and looks untranslated.
 
-Built against Frappe 16 / ERPNext 16, `main.pot` from the `version-16-hotfix` branches (October
-2026). Older 16.x versions work too; strings that do not exist there are simply ignored.
+Built against frappe 16.69.1 and erpnext 16.64.2 (30 December 2026); strings from the October 2026
+releases are kept. Older 16.x versions work too; strings that do not exist there are simply ignored.
 
 ## Found a bad translation?
 
@@ -124,8 +139,9 @@ used in the official Crowdin project: `Item` → «Номенклатура», `
 ## Status upstream
 
 The proper home for this work is the official Crowdin project, and that is where proofreading now
-happens. As more strings are approved there, the official `uk.po` grows and this app matters less;
-it stays useful for as long as a large part of the interface is not yet approved upstream.
+happens. The official `uk.po` grew from about 15 % in October to 82 % at the end of December 2026, so
+this app matters less than it did. It stays useful for older 16.x releases and for the new strings
+that are not yet approved upstream.
 
 ## Maintenance, honestly
 

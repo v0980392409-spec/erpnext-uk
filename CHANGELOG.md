@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 — 2026-12-31
+
+- **4 188 new strings** of frappe 16.69.1 and erpnext 16.64.2 (30 December 2026) that neither the
+  official `uk.po` nor this catalogue had: 2 629 from Frappe, 1 559 from ERPNext. With this app those
+  releases have no untranslated strings (23 118 of 23 118; the official file alone has 18 890, 81.7 %).
+- **They are machine translation, not proofread.** Each one is marked in `uk.po` with the comment
+  `# machine translation, not proofread`. Machine strings in total: 10 302 of 22 762 (45.3 %).
+- No existing string was changed or removed.
+- Known problem, now stated in the README: the official file has grown a lot since October, and 3 518
+  of the 18 356 strings both catalogues translate differ. On the newest releases this app overrides
+  them with its older wording.
+- `__version__` in the package now matches the release (it still said 0.1.0).
+
 ## 0.2.5 — 2026-10-17
 
 - **HR strings that live in ERPNext rather than HRMS** — the Employee form and its fields, Holiday
