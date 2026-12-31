@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — 2026-12-31
+
+- **3 518 strings re-aligned with the official translation**: every string that both catalogues
+  translate now has exactly the text of the official `uk.po` in frappe 16.69.1 and erpnext 16.64.2
+  (18 356 shared strings, no differences). Before that, this app overrode them with older wording,
+  for example `Pincode` was «Пін-код» instead of «Поштовий індекс».
+- No strings added or removed: 22 762 in total. Machine translation without proofreading: the 4 188
+  strings of 0.3.0 and about 120 older ones.
+
 ## 0.3.0 — 2026-12-31
 
 - **4 188 new strings** of frappe 16.69.1 and erpnext 16.64.2 (30 December 2026) that neither the

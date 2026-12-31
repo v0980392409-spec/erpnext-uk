@@ -5,11 +5,10 @@
 (frappe 16.69.1, erpnext 16.64.2) офіційний `uk.po` покриває 81,7 % рядків, разом із цим
 застосунком перекладено всі 23 118. У випусках жовтня 2026 офіційний файл мав близько 15 %.
 
-> **Майже половина каталогу — машинний переклад без вичитки людиною: 10 302 рядки з 22 762 (45,3 %).**
-> З них 4 188 додано у версії 0.3.0. Прочитайте розділ «Quality» нижче, перш ніж ставити на робочу базу.
->
-> **На найновіших випусках застосунок замінює 3 518 офіційних рядків своїм старішим текстом**,
-> часто гіршим. Подробиці — у розділі «What this is».
+> **4 188 рядків із 22 762 (18,4 %) — машинний переклад без вичитки людиною**, доданий у версії 0.3.0;
+> ще близько 120 таких рядків лишилося зі старіших версій. Частина офіційно схвалених рядків теж
+> починалася як машинний переклад. Прочитайте розділ «Quality» нижче, перш ніж
+> ставити на робочу базу.
 
 ---
 
@@ -31,35 +30,28 @@ This app fills the gap. It is a Frappe app whose only content is `locale/uk.po`.
 catalogues across all installed apps, and an app installed after `frappe` and `erpnext`
 overrides their strings. Nothing in core is patched, so upgrades do not touch it.
 
-**Where it disagrees with the official translation.** The official text is the reference: this
-catalogue was aligned with it in October 2026 (102 differences in 2 846 shared strings). Since then
-the official file has grown more than six times, and the older strings here have not been re-aligned
-yet. Against the 30 December releases both catalogues translate 18 356 strings, and **3 518 of them
-differ**. An app installed later wins, so on those releases installing this app replaces 3 518
-official strings with its own older wording, which is often the worse one. Until they are
-re-aligned, weigh that against the 4 228 strings that would otherwise stay in English.
+**It agrees with the official translation.** Every string that both catalogues translate has the same
+text here as in the official `uk.po` of the 30 December 2026 releases (18 356 shared strings, no
+differences), so on those releases installing the app never replaces official text with another
+variant. On older releases it brings the newer official wording. Versions 0.2.5 and 0.3.0 override
+3 518 official strings with older wording on the newest releases — upgrade to 0.3.1.
 
 Unofficial community project. Not affiliated with or endorsed by Frappe Technologies.
 
 ## Quality — read this before installing
 
-The catalogue is assembled from six sources, and they are not of equal quality:
+Where the final text of each string comes from:
 
-| Source | Strings | Human-written? |
+| Source | Strings | Proofread? |
 |---|---:|---|
-| Official Crowdin project, proofread and approved by this author | 6 191 | yes |
-| Community corpus from `version-14` CSVs | 3 718 | yes, 8 named translators |
-| Community Crowdin project, this author's own work | 1 921 | yes |
-| Corrections applied over the human sources | 630 | no (they fix human strings) |
-| **Machine translation, not proofread (up to 0.2.5)** | **6 114** | **no** |
-| **Machine translation, not proofread (added in 0.3.0)** | **4 188** | **no** |
+| Same text as the official `uk.po` (approved in the Crowdin project) | 18 356 | approved upstream |
+| Older strings of this catalogue that the official file does not have | 218 | partly: about 120 are machine translation |
+| **Machine translation added in 0.3.0** | **4 188** | **no** |
 | **Total** | **22 762** | |
 
-Each string is counted once, by the layer that supplied its final text.
-
-The older machine layer covers strings nobody had translated — mostly validation messages, error text,
-field help and rarely-seen screens. It was produced string by string against the `#.` context
-comments in `main.pot`.
+"Approved upstream" means that Crowdin exported the string as approved. This author proofread about
+6 200 of them; how the others were translated and checked has not been verified here. 5 574 of the
+18 356 are word for word the earlier machine translation of this catalogue, since approved in Crowdin.
 
 The 0.3.0 layer covers every string of frappe 16.69.1 and erpnext 16.64.2 that neither the official
 file nor this catalogue had: the Flow AI assistant, Studio, one-click mailbox setup, the new sidebars,
@@ -67,12 +59,11 @@ the BOM browser, project costing and the valuation rate breakdown, and new error
 translated by an AI model following the glossary below. Each of these entries carries the comment
 `# machine translation, not proofread` in `uk.po`, so you can find them with `grep`.
 
-Both layers were checked by script for placeholder and tag integrity, and the whole catalogue passes
-`msgfmt --check`. Neither has been read by a human end to end.
+The whole catalogue was checked by script for placeholder and tag integrity and passes
+`msgfmt --check`. It has not been read by a human end to end.
 
-What that means in practice: the parts of the UI you see every day are largely human-translated,
-and the most visible ones are proofread in the official project. The deeper you go into rare error
-messages, the more likely you are to meet a machine string.
+What that means in practice: the parts of the UI you see every day use the approved official text. The
+newest screens and rare error messages are where you are most likely to meet a machine string.
 
 A few strings stay in Latin deliberately: HTTP verbs, field and queue identifiers, paper sizes,
 barcode types, font and product names. On older 16.x releases some strings that were later
